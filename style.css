@@ -1,0 +1,26 @@
+
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      background: #222021;
+      color: #fff;
+    }
+    main { flex: 1; text-align: center; padding-top: 20px; align-items: center; }
+    h1 { font-size: 24px; font-weight: normal; margin: 0 0 10px; }
+    p.sub { font-size: 14px; margin: 0 0 25px; }
+    .buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .buttons a {
+      width: 163px;
+      padding: 8px 0;
+      background: #424242;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      color: #fff;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .buttons a:hover { background: #555555; }
+    footer { padding: 20px; font-size: 14px; }
+  
