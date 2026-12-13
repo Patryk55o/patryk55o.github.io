@@ -84,20 +84,33 @@ echo ==========================================
 echo          Windows Setup Downloader
 echo ==========================================
 echo.
-echo 1. Windows 11 IoT Enterprise LTSC Eval
-echo 2. Windows 10
+echo 1. Windows 11 (Non-Enterprise)
+echo 2. Windows 11 (Enterprise)
+echo 3. Windows 10
+echo 4. Windows 8.1
+echo 5. Windows 7
 echo 0. Cancel
 echo.
-choice /c 120 /n /m "Choose an option [1/2/0]: "
-if errorlevel 3 goto windows_cancel
-if errorlevel 2 goto windows10
+choice /c 123450 /n /m "Choose an option [1-5/0]: "
+if errorlevel 6 goto windows_cancel
+if errorlevel 5 goto windows7
+if errorlevel 4 goto windows81
+if errorlevel 3 goto windows10
+if errorlevel 2 goto windows11_ent
 goto windows11
 
 :windows11
-set "WINDOWS_ISO=%~dp0Windows-IoT-Enterprise-LTSC-Eval.iso"
+set "WINDOWS_ISO=%~dp0Windows-11.iso"
 set "WINDOWS_URL=https://cdn.server-pi4.ca/win11.iso"
 echo.
-echo Selected: Windows 11 IoT Enterprise LTSC Evaluation
+echo Selected: Windows 11 (Non-Enterprise)
+goto windows_download
+
+:windows11_ent
+set "WINDOWS_ISO=%~dp0Windows-11-Enterprise.iso"
+set "WINDOWS_URL=https://cdn.server-pi4.ca/win11_enterprise.iso"
+echo.
+echo Selected: Windows 11 (Enterprise)
 goto windows_download
 
 :windows10
@@ -105,6 +118,20 @@ set "WINDOWS_ISO=%~dp0Windows-10.iso"
 set "WINDOWS_URL=https://cdn.server-pi4.ca/win10.iso"
 echo.
 echo Selected: Windows 10
+goto windows_download
+
+:windows81
+set "WINDOWS_ISO=%~dp0Windows-8.1.iso"
+set "WINDOWS_URL=https://cdn.server-pi4.ca/win8.1.iso"
+echo.
+echo Selected: Windows 8.1
+goto windows_download
+
+:windows7
+set "WINDOWS_ISO=%~dp0Windows-7.iso"
+set "WINDOWS_URL=https://cdn.server-pi4.ca/win7.iso"
+echo.
+echo Selected: Windows 7
 goto windows_download
 
 :windows_download
