@@ -142,7 +142,7 @@ if errorlevel 1 goto error
 
 echo.
 echo Mounting Windows ISO and launching Setup...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { $p=$env:WINDOWS_ISO; $img=Get-DiskImage -ImagePath $p -ErrorAction SilentlyContinue; if(-not $img -or -not $img.Attached) { $img=Mount-DiskImage -ImagePath $p -PassThru }; $vol=$img | Get-Disk | Get-Partition | Get-Volume | Where-Object { $_.DriveLetter } | Select-Object -First 1; if(-not $vol) { throw 'Could not find a drive letter for the mounted ISO.' }; $setup=('{0}:\\setup.exe' -f $vol.DriveLetter); if(-not (Test-Path -LiteralPath $setup)) { throw ('setup.exe was not found at ' + $setup) }; Write-Host ('Launching ' + $setup); Start-Process -FilePath $setup } catch { Write-Error $_; exit 1 }"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { $p=$env:WINDOWS_ISO; $img=Get-DiskImage -ImagePath $p -ErrorAction SilentlyContinue; if(-not $img -or -not $img.Attached) { $img=Mount-DiskImage -ImagePath $p -PassThru }; $vol=$img | Get-Disk | Get-Partition | Get-Volume | Where-Object { $_.DriveLetter } | Select-Object -First 1; if(-not $vol) { throw 'Could not find a drive letter for the mounted ISO.' }; $setup=('{0}:\setup.exe' -f $vol.DriveLetter); if(-not (Test-Path -LiteralPath $setup)) { throw ('setup.exe was not found at ' + $setup) }; Write-Host ('Launching ' + $setup); Start-Process -FilePath $setup } catch { Write-Error $_; exit 1 }"
 if errorlevel 1 goto error
 
 echo.
