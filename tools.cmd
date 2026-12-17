@@ -25,7 +25,7 @@ set "VMTOOLS_ISO=%~dp0VMware-tools-windows-13.1.10-25901045.iso"
 if defined SKIP_VMWARE (
     echo Skipping VMware Tools stage.
 ) else (
-    echo Downloading VMware Tools...
+    echo Downloading VMware Tools 13.1.10...
     call :download "https://packages.vmware.com/tools/releases/latest/windows/VMware-tools-windows-13.1.10-25901045.iso" "%VMTOOLS_ISO%"
     if errorlevel 1 goto error
 
@@ -44,36 +44,35 @@ if defined SKIP_XDM (
     echo Skipping XDM stage.
 ) else (
     echo.
-    echo Downloading Xtreme Download Manager...
+    echo Downloading Xtreme Download Manager 9.0.12...
 
-    call :download "https://github.com/subhra74/xdm/releases/download/9.0.8/xdm-9.0.8-x64.msi" "xdm-9.0.8-x64.msi"
+    call :download "https://github.com/subhra74/xdm/releases/download/9.0.12/xdm-9.0.12-x64.msi" "xdm-9.0.12-x64.msi"
     if errorlevel 1 goto error
 
     echo.
     echo Installing Xtreme Download Manager...
-
-    msiexec.exe /i "xdm-9.0.8-x64.msi" /passive /norestart
+    msiexec.exe /i "xdm-9.0.12-x64.msi" /passive /norestart
 )
 
 if defined SKIP_RUSTDESK (
     echo Skipping RustDesk stage.
 ) else (
     echo.
-    echo Downloading RustDesk 1.5.3 MSI...
+    echo Downloading RustDesk 1.5.5 MSI...
 
-    call :download "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.msi" "rustdesk-1.5.3-x86_64.msi"
+    call :download "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi" "rustdesk-1.5.5-x86_64.msi"
     if errorlevel 1 goto error
 
     echo.
     echo Installing RustDesk...
-    msiexec.exe /i "rustdesk-1.5.3-x86_64.msi" /passive /norestart
+    msiexec.exe /i "rustdesk-1.5.5-x86_64.msi" /passive /norestart
 )
 
 echo.
 echo Downloads complete!
-if not defined SKIP_VMWARE echo VMware Tools ISO is mounted.
-if not defined SKIP_RUSTDESK echo RustDesk installation launched.
-if not defined SKIP_XDM echo XDM installation launched.
+if not defined SKIP_VMWARE echo VMware Tools 13.1.10 ISO is mounted.
+if not defined SKIP_RUSTDESK echo RustDesk 1.5.5 installation launched.
+if not defined SKIP_XDM echo XDM 9.0.12 installation launched.
 
 pause
 exit /b 0
@@ -143,7 +142,7 @@ if errorlevel 1 goto error
 
 echo.
 echo Mounting Windows ISO and launching Setup...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { $p=$env:WINDOWS_ISO; $img=Get-DiskImage -ImagePath $p -ErrorAction SilentlyContinue; if(-not $img -or -not $img.Attached) { $img=Mount-DiskImage -ImagePath $p -PassThru }; $vol=$img | Get-Disk | Get-Partition | Get-Volume | Where-Object { $_.DriveLetter } | Select-Object -First 1; if(-not $vol) { throw 'Could not find a drive letter for the mounted ISO.' }; $setup=('{0}:\setup.exe' -f $vol.DriveLetter); if(-not (Test-Path -LiteralPath $setup)) { throw ('setup.exe was not found at ' + $setup) }; Write-Host ('Launching ' + $setup); Start-Process -FilePath $setup } catch { Write-Error $_; exit 1 }"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { $p=$env:WINDOWS_ISO; $img=Get-DiskImage -ImagePath $p -ErrorAction SilentlyContinue; if(-not $img -or -not $img.Attached) { $img=Mount-DiskImage -ImagePath $p -PassThru }; $vol=$img | Get-Disk | Get-Partition | Get-Volume | Where-Object { $_.DriveLetter } | Select-Object -First 1; if(-not $vol) { throw 'Could not find a drive letter for the mounted ISO.' }; $setup=('{0}:\\setup.exe' -f $vol.DriveLetter); if(-not (Test-Path -LiteralPath $setup)) { throw ('setup.exe was not found at ' + $setup) }; Write-Host ('Launching ' + $setup); Start-Process -FilePath $setup } catch { Write-Error $_; exit 1 }"
 if errorlevel 1 goto error
 
 echo.
